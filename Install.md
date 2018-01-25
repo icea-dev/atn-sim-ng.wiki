@@ -48,7 +48,8 @@ sudo apt-get install gcc g++ autoconf automake libtool libxml2-dev libprotobuf-d
 
 Please, refer to https://github.com/adjacentlink/emane for more information on this project.
 
-##### General
+
+##### General 
 ```
 sudo apt-get install git ssh iperf tshark tcpdump nmap traceroute gpsd \
     gpsd-clients ircd-irc2 xchat python-geopy python-numpy python-pip \
@@ -107,12 +108,14 @@ $ sudo update-rc.d core-daemon defaults
 $ sudo update-rc.d ptracks-net defaults
 ```
 
-## Using ATN-SIM-NG
+
+## Using ATN-SIM
 
 First, initialize the core-emu service and _ptracks_ network listener:
 
 ```
 $ sudo service core-daemon start
+$ sudo service ptracks-net start
 ```
 
 Finally, open the simulation GUI:
@@ -122,4 +125,3 @@ $ core-gui
 ```
 
 You can give a try on the scenario `configs/scenarios/DEMO1970.imn`.
-

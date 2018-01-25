@@ -21,6 +21,7 @@ Then, open the simulation GUI:
 $ core-gui
 ```
 
+
 ### Simulation Area
 
 To define the simulation area, go to **Canvas > Size/Scale...** and adjust the parameters accordingly. The main attributes are:
@@ -31,17 +32,18 @@ To define the simulation area, go to **Canvas > Size/Scale...** and adjust the p
 The _Scale_ parameter maps screen pixels to real world distance (in meters). For simulations covering a small area, we recommend to use *12000.0* m, but you can adjust according to your experiment needs.
 
 The _Reference Point_ parameter includes the reference pixels on screen (usually X=0 and Y=0), and the corresponding latitude and longitude in decimal degrees.
-The _altitude_ parameter refers to the default/initial altitude of all nodes for the simulation. After these settings, press _Apply_ to confirm the new parameters.
+The _altitude_ parameter refers to the default/initial altitude of all nodes for the simulation. After these settings, press _Apply_ to confirm the new parameters. 
 
 In the example below, the simulation area was set to be on the São Paulo region.
 
 ![Simulation Area](https://github.com/icea-dev/atn-sim/wiki/figs/sim_area.png)
 
+
 ### Aircraft
 
-> ![Aircraft node](https://github.com/icea-dev/atn-sim/wiki/figs/aircraft.png)
+> ![Aircraft node](https://github.com/icea-dev/atn-sim/wiki/figs/aircraft.png) 
 
-To create aircraft nodes to the simulation and configure their data link,
+To create aircraft nodes to the simulation and configure their data link, 
 click on _network layer virtual nodes_ toolbar and select _aircraft_.
 Then, just click on the canvas to create a new aircraft node.
 
@@ -52,8 +54,8 @@ The _GPSd_ service provides a GPS device to the node, which can be read using `c
 The _AdsbOut_ service adds an ADS-B Out transmitter to the node.
 
 ### 1090 MHz Datalink
-    
-In order to enable the ADS-B communication between aircraft nodes and ground stations and/or other aircraft,
+
+In order to enable the ADS-B communication between aircraft nodes and ground stations and/or other aircraft, 
 it is necessary to create a _wireless LAN_ and link all aircraft and ground stations to it.
 
 ![Wireless LAN Toolbox](https://github.com/icea-dev/atn-sim/wiki/figs/wlan_toolbox.png)
@@ -67,7 +69,7 @@ Double click on the wireless LAN. It will display an image like the one below:
 ![Wireless LAN  config](https://github.com/icea-dev/atn-sim/wiki/figs/wlan_config.png)
 
 Change IPv4 subnet to /24 or /16 network, depending on the number of aircraft on your simulation. For instance, a _/24_ network can cover up to 252 aircraft, and a _/16_ up to 65534.
-Then, click on _EMANE_ tab and select the _rfpipe_ EMANE model.
+Then, click on _EMANE_ tab and select the _rfpipe_ EMANE model. 
 
 ![RF Pipe](https://github.com/icea-dev/atn-sim/wiki/figs/wlan_rfpipe.png)
 
@@ -85,7 +87,7 @@ You configuration should look as follows:
 ![EMANE](https://github.com/icea-dev/atn-sim/wiki/figs/wlan_emane.png)
 
 Press_Apply_ to save the new configuration. Finally, click on _link tool_ and drag a line from the nodes to the _wireless LAN_ (represented by a cloud).
-
+ 
 ![Link nodes to WLAN](https://github.com/icea-dev/atn-sim/wiki/figs/wlan_alllinked.png)
 
 ### Surveillance Sensors
@@ -108,7 +110,7 @@ There are three different supported destinations to which the _ground station_ c
 - MySQL database (`type=database`)
 - Asterix Server (`type=asterix`)
 
-The _AdsbIn_ service requires an input configuration file called _adsbin.cfg_, which is automatically created with
+The _AdsbIn_ service requires an input configuration file called _adsbin.cfg_, which is automatically created with 
 default parameters. The following sections present how to adjust the _adsbin.cfg_ file according to your
 desired experiment.
 
@@ -136,8 +138,8 @@ port = 30001
 
 ##### Database
 
-For _database_ type, there are four mandatory parameters: _type_, _server_, _dbname_, _dbuser_, and _dbpass_.
-The _type_ should be set to `database`, which instructs the _ground station_ to encode the received messages in SQL
+For _database_ type, there are four mandatory parameters: _type_, _server_, _dbname_, _dbuser_, and _dbpass_. 
+The _type_ should be set to `database`, which instructs the _ground station_ to encode the received messages in SQL 
 format. The _server_ parameter is the IP address of the MySQL server. The _dbname_ parameter is the database name where the
 _ground station_ will connect to. The _dbuser_ and _dbpass_ are, respectively, the user name and password to connect
 to the database.
@@ -162,11 +164,12 @@ All received messages will be stored in a table called `adsb_messages`, holding 
 - time of creation: the time a message was recorded in the database.
 
 During installation script, a MySQL server is configured on your host machine, and a database called _atn_sim_ is created.
-In the virtual environment, the _ground station_ can access your host's MySQL server through the IP 172.17.255.254.
+In the virtual environment, the _ground station_ can access your host's MySQL server through the IP 172.17.255.254. 
 
 ##### Asterix Cat 21
 
 For _asterix_ type, there are five mandatory parameters: _type_, _server_, _port_, _sac_, and _sic_. The _type_ should be set to `asterix`.  The _server_ and _port_ parameters are, respectively, the IP address and port of the destination where to forward the Asterix Cat 21 messages. The _sac_ and _sic_ parameters are, respectively, the _system area code_ and _system identification code_ of the ADS-B sensor.
+
 
 ```
 [General]
@@ -180,6 +183,7 @@ port = 40004
 sac = 232
 sic = 4
 ```
+
 ##### Multiple Destinations
 
 It is possible to forward messages to several destinations using a single instance of _ground station_. To do so, just add new targets to `destinations` parameter, separated by a blank space.
@@ -215,16 +219,16 @@ The ADS-B technology is easily spoofed. To see that, click on _network layer vir
 and select the PC node. Then, click on the canvas to create the new node. After, connect it to the 1090MHz wireless channel.
 
 During the simulation, double click on this PC node to open its console and execute the `adsb_ghost` script:
-
+ 
 ```
 cd /opt/atn-sim/bin/
 ./adsb_ghost --rewrite-icao24 --flood
 ```
 
 Then, just wait to see ghost aircraft popping up on DUMP 1090 screen of your _ADS-B In_ sensor.
-
+ 
 ![Radar](https://github.com/icea-dev/atn-sim/wiki/figs/ghost_dump1090.png)
-
+ 
 #### Radar
 
 > ![Radar](https://github.com/icea-dev/atn-sim/wiki/figs/radar.png)
@@ -267,7 +271,9 @@ The _PSR_ section has six parameters: _ssr_horizontal_coverage_, _psr_horizontal
 - _max_angle_: The maximum angle between the aircraft and the radar, so that the aircraft is detected.
 - _sweep_time_: the rotation time (in sec) of the radar.
 
+ 
 The _Network_ section has four parameters: _destination_, _port_, _mode_, and _protocol_. The _destination_ is the IP address to which the detected tracks will be forwarded to. Likewise, the _port_ is the transport layer port used to delivery the tracks. The _mode_ parameter can assume two values: `unicast` or `broadcast`. The protocol can also assume two values: `asterix` or `icea`. If _asterix_ is chosen, the radar will forward messages in Asterix Cat. 34 and Cat. 48. If _icea_ is chosen, then it will forward messages in ICEA protocol format. The _sac_ and _sic_ parameters are, respectively, the _system area code_ and _system identification code_ of the ADS-B sensor.
+
 
 ### Aircraft Kinematics
 
@@ -275,9 +281,11 @@ To fly around the aircraft nodes, there is sub module called _ptracks_ that hand
 an interface to control the aircraft nodes (take off, landing, route change, etc.). Then, it is necessary to tell
 which _exercise_ is going to be executed, and also to map the nodes to the tracks generated by _ptracks_.
 
-To do so, it is required to create a special node in the simulation called _Track Server_. Click on _network layer virtual nodes_ toolbox, select _host_ and click on the canvas. Then, select the _link tool_ and connect the new host to any wireless LAN node.
+To do so, it is required to create a special node in the simulation called _Track Server_. Click on _network layer virtual nodes_ toolbox,
+select _host_ and click on the canvas. Then, select the _link tool_ and connect the new host to any wireless LAN node.
 
-After, double click on the host, click on \[_Services..._\] button, and enable the _TrackServer_ service. This service requires a configuration file called _track_server.cfg_, which is divided in two sections: _Database_ and _Tracks_.
+After, double click on the host, click on \[_Services..._\] button, and enable the _TrackServer_ service. This service requires a configuration
+file called _track_server.cfg_, which is divided in two sections: _Database_ and _Tracks_.
 
 ```
 [Database]
@@ -299,13 +307,12 @@ n3 = 5
 
 The _Database_ section contains four parameters: _db_host_, _db_name_, _db_user_, and _db_pass_. The _TrackServer_ reads the track evolution from the _ptracks_ and record it to a shared memory in the MySQL server.
 
-The _Tracks_ section contains the following parameters: _server_, _port_, and _exercise_. The _server_ and _port_ parameters informs where ptracks is broadcasting the tracks information. The _exercise_ is the name of the exercise to be initialized by the ptracks, so that the aircraft can move automatically.
+The _Tracks_ section contains the following parameters: _server_, _port_, and _exercise_. The _server_ and _port_ parameters informs where ptracks is broadcasting the tracks information. The _exercise_ is the name of the exercise to be initialized by the ptracks, so that the aircraft can move automatically.  
 
 In addition, you need to map the nodes to track numbers in the ptracks. To do so, just add the `node name = track number` to section _Tracks_ (e.g., `n3=5`). This way, the simulator will instruct the node to listen and obey commands of a specific track.
 
 Below there is a brief overview of the architecture of _Track Server_.
-
+ 
 ![Track Server Architecture](https://github.com/icea-dev/atn-sim/wiki/figs/trackserver.jpg)
 
 For more information about how to build new exercises on ptracks, please refer to the proper documentation [here](https://github.com/icea-dev/ptracks/wiki/Creating-Air-Traffic).
-
