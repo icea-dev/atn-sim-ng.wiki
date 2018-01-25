@@ -91,6 +91,7 @@ sudo rm -rf /etc/core
 rm -rf ~/.core
 sudo ln -s `pwd`/configs/core/etc/ /etc/core
 ln -s /opt/atn-sim/configs/core/home ~/.core
+```
 
 Setup the database
 
@@ -105,7 +106,6 @@ Enable boot-time startup:
 $ sudo update-rc.d core-daemon defaults
 $ sudo update-rc.d ptracks-net defaults
 ```
-
 
 ## Using ATN-SIM-NG
 
