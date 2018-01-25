@@ -21,7 +21,6 @@ Then, open the simulation GUI:
 $ core-gui
 ```
 
-
 ### Simulation Area
 
 To define the simulation area, go to **Canvas > Size/Scale...** and adjust the parameters accordingly. The main attributes are:
@@ -92,7 +91,7 @@ Press_Apply_ to save the new configuration. Finally, click on _link tool_ and dr
 ### Surveillance Sensors
 
 According to DoD, air surveillance is defined as
-> "The systematic observation of airspace by electronic, visual or other means, primarily for the purpose of identifying and determining the movements of aircraft and missiles, friendly and enemy, in the airspac
+> "The systematic observation of airspace by electronic, visual or other means, primarily for the purpose of identifying and determining the movements of aircraft and missiles, friendly and enemy, in the airspace under observation."
 
 The simulator comes with two surveillance sensors: radar and ADS-B. In the following sections, it is presented how to configure both sensors for your experiment.
 
@@ -100,9 +99,9 @@ The simulator comes with two surveillance sensors: radar and ADS-B. In the follo
 
 > ![ADS-B](https://github.com/icea-dev/atn-sim/wiki/figs/basestation.png)
 
-The ADS-B technology is divided in two submodules: ADS-B Out and ADS-B In. The ADS-B Out refers to the ADS-B transmitter, usually located on aircraft or airport ground vehicles. The ADS-B In submodule refers to
+The ADS-B technology is divided in two submodules: ADS-B Out and ADS-B In. The ADS-B Out refers to the ADS-B transmitter, usually located on aircraft or airport ground vehicles. The ADS-B In submodule refers to the receiver, usually located on ground stations that forwards the received messages to the Air Traffic Control (ATC) center.
 
-In the simulator, the _ground station_ node is the one that comes with _AdsbIn_ service enabled, which plays the role of an ADS-B In device (receiver), capturing and forwarding all received ADS-B messages to one
+In the simulator, the _ground station_ node is the one that comes with _AdsbIn_ service enabled, which plays the role of an ADS-B In device (receiver), capturing and forwarding all received ADS-B messages to one or more custom destinations.
 
 There are three different supported destinations to which the _ground station_ can forward the received messages to:
 - DUMP 1090 (`type=dump1090`)
@@ -133,7 +132,9 @@ destinations = dumpsrv
 type = dump1090
 server = 10.0.2.10
 port = 30001
-```##### Database
+```
+
+##### Database
 
 For _database_ type, there are four mandatory parameters: _type_, _server_, _dbname_, _dbuser_, and _dbpass_.
 The _type_ should be set to `database`, which instructs the _ground station_ to encode the received messages in SQL
@@ -165,8 +166,7 @@ In the virtual environment, the _ground station_ can access your host's MySQL se
 
 ##### Asterix Cat 21
 
-For _asterix_ type, there are five mandatory parameters: _type_, _server_, _port_, _sac_, and _sic_. The _type_ should be set to `asterix`.  The _server_ and _port_ parameters are, respectively, the IP address a
-
+For _asterix_ type, there are five mandatory parameters: _type_, _server_, _port_, _sac_, and _sic_. The _type_ should be set to `asterix`.  The _server_ and _port_ parameters are, respectively, the IP address and port of the destination where to forward the Asterix Cat 21 messages. The _sac_ and _sic_ parameters are, respectively, the _system area code_ and _system identification code_ of the ADS-B sensor.
 
 ```
 [General]
@@ -232,7 +232,7 @@ Then, just wait to see ghost aircraft popping up on DUMP 1090 screen of your _AD
 The _radar_ node comes with _Radar_ service enabled, which implements primary and secundary surveillance radar.
 This service demands a configuration file called `radar.cfg`. It is divided in three sections: _Location_, _PSR_, and _Network_.
 
-The _Location_ section has three parameters: _latitude_, _longitude_, _altitude_. The _latitude_ and _longitude_ are the coordinates in decimal degrees where the radar should be precisely located. When the simul
+The _Location_ section has three parameters: _latitude_, _longitude_, _altitude_. The _latitude_ and _longitude_ are the coordinates in decimal degrees where the radar should be precisely located. When the simulation starts, the radar will be placed automatically on the _latitude_ and _longitude_ location set on those fields.
 The _altitude_ is the altitude in meters of the radar.
 
 ```
@@ -267,8 +267,7 @@ The _PSR_ section has six parameters: _ssr_horizontal_coverage_, _psr_horizontal
 - _max_angle_: The maximum angle between the aircraft and the radar, so that the aircraft is detected.
 - _sweep_time_: the rotation time (in sec) of the radar.
 
-
-The _Network_ section has four parameters: _destination_, _port_, _mode_, and _protocol_. The _destination_ is the IP address to which the detected tracks will be forwarded to. Likewise, the _port_ is the transp
+The _Network_ section has four parameters: _destination_, _port_, _mode_, and _protocol_. The _destination_ is the IP address to which the detected tracks will be forwarded to. Likewise, the _port_ is the transport layer port used to delivery the tracks. The _mode_ parameter can assume two values: `unicast` or `broadcast`. The protocol can also assume two values: `asterix` or `icea`. If _asterix_ is chosen, the radar will forward messages in Asterix Cat. 34 and Cat. 48. If _icea_ is chosen, then it will forward messages in ICEA protocol format. The _sac_ and _sic_ parameters are, respectively, the _system area code_ and _system identification code_ of the ADS-B sensor.
 
 ### Aircraft Kinematics
 
@@ -276,11 +275,9 @@ To fly around the aircraft nodes, there is sub module called _ptracks_ that hand
 an interface to control the aircraft nodes (take off, landing, route change, etc.). Then, it is necessary to tell
 which _exercise_ is going to be executed, and also to map the nodes to the tracks generated by _ptracks_.
 
-To do so, it is required to create a special node in the simulation called _Track Server_. Click on _network layer virtual nodes_ toolbox,
-select _host_ and click on the canvas. Then, select the _link tool_ and connect the new host to any wireless LAN node.
+To do so, it is required to create a special node in the simulation called _Track Server_. Click on _network layer virtual nodes_ toolbox, select _host_ and click on the canvas. Then, select the _link tool_ and connect the new host to any wireless LAN node.
 
-After, double click on the host, click on \[_Services..._\] button, and enable the _TrackServer_ service. This service requires a configuration
-file called _track_server.cfg_, which is divided in two sections: _Database_ and _Tracks_.
+After, double click on the host, click on \[_Services..._\] button, and enable the _TrackServer_ service. This service requires a configuration file called _track_server.cfg_, which is divided in two sections: _Database_ and _Tracks_.
 
 ```
 [Database]
@@ -300,11 +297,11 @@ n3 = 5
 
 ```
 
-The _Database_ section contains four parameters: _db_host_, _db_name_, _db_user_, and _db_pass_. The _TrackServer_ reads the track evolution from the _ptracks_ and record it to a shared memory in the MySQL serve
+The _Database_ section contains four parameters: _db_host_, _db_name_, _db_user_, and _db_pass_. The _TrackServer_ reads the track evolution from the _ptracks_ and record it to a shared memory in the MySQL server.
 
-The _Tracks_ section contains the following parameters: _server_, _port_, and _exercise_. The _server_ and _port_ parameters informs where ptracks is broadcasting the tracks information. The _exercise_ is the na
+The _Tracks_ section contains the following parameters: _server_, _port_, and _exercise_. The _server_ and _port_ parameters informs where ptracks is broadcasting the tracks information. The _exercise_ is the name of the exercise to be initialized by the ptracks, so that the aircraft can move automatically.
 
-In addition, you need to map the nodes to track numbers in the ptracks. To do so, just add the `node name = track number` to section _Tracks_ (e.g., `n3=5`). This way, the simulator will instruct the node to lis
+In addition, you need to map the nodes to track numbers in the ptracks. To do so, just add the `node name = track number` to section _Tracks_ (e.g., `n3=5`). This way, the simulator will instruct the node to listen and obey commands of a specific track.
 
 Below there is a brief overview of the architecture of _Track Server_.
 
