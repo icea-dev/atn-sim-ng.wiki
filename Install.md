@@ -9,7 +9,7 @@ This guide intended to help you to download and install the simulator, including
 
 ### Quick Install
 
-The following procedures were tested on Ubuntu 12.04, 14.04 and 17.04. If that is not your case, please refer to section [Detailed Install](#detailed-install).
+The following procedures were tested on Ubuntu 17.10. If that is not your case, please refer to section [Detailed Install](#detailed-install).
 
 ```
 git clone --recursive https://github.com/icea-dev/atn-sim-ng.git
