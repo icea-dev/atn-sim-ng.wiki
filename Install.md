@@ -1,15 +1,24 @@
 # Table of Contents
 
 1. [Quick Install](#quick-install)
-2. [Detailed Install](#detailed-install)
+2. [Detailed install](#detailed-install)
 
 ## Installation
 
 This guide intended to help you to download and install the simulator, including all required softwares that are used in conjunction with it.
 
-### Quick Install
-
 The following procedures were tested on Ubuntu 17.10. If that is not your case, please refer to section [Detailed Install](#detailed-install).
+
+#### Requirements
+sudo apt-get install git
+
+### ptracks install
+
+```
+git clone --recursive https://github.com/mlabru/ptracks.git
+```
+
+### atn-sim-ng install
 
 ```
 git clone https://github.com/icea-dev/atn-sim-ng.git
@@ -18,8 +27,6 @@ make deps
 make all
 sudo make install
 ```
-
-### Detailed Install
 
 #### Requirements
 
