@@ -7,6 +7,8 @@
 
 This guide intended to help you to download and install the simulator, including all required softwares that are used in conjunction with it.
 
+### Quick Install
+
 The following procedures were tested on Ubuntu 17.10. If that is not your case, please refer to section [Detailed Install](#detailed-install).
 
 #### Requirements
