@@ -11,10 +11,13 @@ This guide intended to help you to download and install the simulator, including
 
 The following procedures were tested on Ubuntu 17.10. If that is not your case, please refer to section [Detailed Install](#detailed-install).
 
-#### Requirements
-sudo apt-get install git
+#### General Requirements
 
-### ptracks install
+```
+sudo apt-get install git
+```
+
+#### ptracks Install
 
 ```
 git clone --recursive https://github.com/mlabru/ptracks.git
