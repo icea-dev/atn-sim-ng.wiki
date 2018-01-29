@@ -12,9 +12,14 @@ This guide intended to help you to download and install the simulator, including
 The following procedures were tested on Ubuntu 17.10. If that is not your case, please refer to section [Detailed Install](#detailed-install).
 
 #### General Requirements
-
 ```
-sudo apt-get install git
+sudo apt-get install git python-qt4 python-mpi4py python-numpy python-pip python-matplotlib \
+              python-scipy python-netifaces python-ipcalc 
+
+ ssh iperf tshark tcpdump nmap traceroute gpsd \
+    gpsd-clients ircd-irc2 xchat python-geopy \
+    libnl1 quagga \
+    
 ```
 
 #### ptracks Install
@@ -23,7 +28,7 @@ sudo apt-get install git
 git clone --recursive https://github.com/mlabru/ptracks.git
 ```
 
-### atn-sim-ng install
+#### atn-sim-ng Install
 
 ```
 git clone https://github.com/icea-dev/atn-sim-ng.git
@@ -32,6 +37,7 @@ make deps
 make all
 sudo make install
 ```
+### Detailed Install
 
 #### Requirements
 
@@ -61,14 +67,7 @@ sudo apt-get install gcc g++ autoconf automake libtool libxml2-dev libprotobuf-d
 Please, refer to https://github.com/adjacentlink/emane for more information on this project.
 
 
-##### General 
-```
-sudo apt-get install git ssh iperf tshark tcpdump nmap traceroute gpsd \
-    gpsd-clients ircd-irc2 xchat python-geopy python-numpy python-pip \
-    python-mysqldb python-mysql.connector mysql-server python-matplotlib \
-    python-scipy python-netifaces python-ipcalc libnl1 quagga mysql-proxy \
-    python-mpi4py python-qt4
-```
+
 
 Install _gps3_ using pip to ensure the usage of the lastest version of it.
 
