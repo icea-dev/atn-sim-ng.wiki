@@ -31,26 +31,24 @@ Please, refer to https://github.com/mlabru/ptracks for more information on this 
 
 #### General Requirements
 ```
-sudo apt-get install ssh git build-essential pkg-config autoconf libreadline-dev
+sudo apt install ssh git build-essential pkg-config autoconf automake autotools-dev libreadline-dev
 
-sudo apt-get install python-qt4 python-mpi4py python-numpy python-pip python-matplotlib \
-                     python-scipy python-netifaces python-ipcalc python-geopy
+sudo apt install python-qt4 python-mpi4py python-numpy python-pip python-matplotlib \
+                 python-scipy python-netifaces python-ipcalc python-geopy
 
-sudo apt-get install iperf tshark tcpdump nmap traceroute gpsd gpsd-clients ircd-irc2 xchat \
-                     libnl1 quagga \
+sudo apt install iperf tshark tcpdump nmap traceroute gpsd gpsd-clients ircd-irc2 xchat libnl-3-dev
     
 ```
 
 ##### Dump 1090
 ```
-sudo apt-get install librtlsdr-dev librtlsdr0 rtl-sdr libusb-1.0-0-dev libusb-1.0-0
+sudo apt install librtlsdr-dev librtlsdr0 rtl-sdr libusb-1.0-0-dev libusb-1.0-0
 ```
 Please, refer to https://github.com/MalcolmRobb/dump1090 for more information on this project.
 
 ##### Common Open Research Emulator (CORE)
 ```
-sudo apt install bash bridge-utils ebtables iproute libev-dev python tcl8.5 tk8.5 \
-                 libtk-img autoconf automake gcc make python-dev libreadline-dev pkg-config \
+sudo apt install bash bridge-utils ebtables iproute libev-dev tcl8.5 tk8.5 libtk-img python-dev \
                  imagemagick help2man python-sphinx
 ```
 Please, refer to https://github.com/coreemu/core for more information on this project.
@@ -58,22 +56,25 @@ Please, refer to https://github.com/coreemu/core for more information on this pr
 ##### Extendable Mobile Ad-hoc Network Emulator (EMANE)
 ```
 sudo apt install libxml2-dev libprotobuf-dev python-protobuf libpcap-dev libpcre3-dev \
-                 uuid-dev libace-dev python-stdeb debhelper python-lxml python-setuptools \
-                 protobuf-compiler
+                 uuid-dev libace-dev python-stdeb debhelper python-lxml protobuf-compiler
 ```
 Please, refer to https://github.com/adjacentlink/emane for more information on this project.
 
+##### gps3
 
 Install _gps3_ using pip to ensure the usage of the lastest version of it.
 ```
 sudo pip install gps3
 ```
+##### quagga
 
 For wireless routing, install the Mobile Routing variant of Quagga (`quagga-mr`):
 ```
 wget http://downloads.pf.itd.nrl.navy.mil/ospf-manet/quagga-0.99.21mr2.2/quagga-mr_0.99.21mr2.2_amd64.deb
 sudo dpkg -i quagga-mr_0.99.21mr2.2_amd64.deb
 ```
+
+#### Configure
 
 Configure CORE to load the custom services of the simulator:
 ```
