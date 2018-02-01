@@ -98,7 +98,7 @@ $ sudo service core-daemon start
 
 Finally, open the simulation GUI:
 ```
-$ python atn/gui/atn-sim-gui
+$ python atn/gui/atn-sim-gui.py
 ```
 
 You can give a try on the scenario `configs/scenarios/DEMO1970.imn`.
