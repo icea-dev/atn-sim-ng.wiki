@@ -11,23 +11,6 @@ This guide intended to help you to download and install the simulator, including
 
 The following procedures were tested on Ubuntu 17.10. If that is not your case, please refer to section [Detailed Install](#detailed-install).
 
-#### General Requirements
-```
-sudo apt-get install git python-qt4 python-mpi4py python-numpy python-pip python-matplotlib \
-                     python-scipy python-netifaces python-ipcalc python-geopy
-
-sudo apt-get install ssh iperf tshark tcpdump nmap traceroute gpsd gpsd-clients ircd-irc2 xchat \
-                     libnl1 quagga \
-    
-```
-
-#### ptracks Install
-
-```
-git clone --recursive https://github.com/mlabru/ptracks.git
-```
-Please, refer to https://github.com/mlabru/ptracks for more information on this project.
-
 #### atn-sim-ng Install
 
 ```
@@ -37,11 +20,29 @@ make deps
 make all
 sudo make install
 ```
+
+#### ptracks Install
+
+```
+git clone --recursive https://github.com/mlabru/ptracks.git
+```
+Please, refer to https://github.com/mlabru/ptracks for more information on this project.
+
 ### Detailed Install
 
-#### Requirements
+#### General Requirements
+
+```
+sudo apt-get install git python-qt4 python-mpi4py python-numpy python-pip python-matplotlib \
+                     python-scipy python-netifaces python-ipcalc python-geopy
+
+sudo apt-get install ssh iperf tshark tcpdump nmap traceroute gpsd gpsd-clients ircd-irc2 xchat \
+                     libnl1 quagga \
+    
+```
 
 ##### Dump 1090
+
 ```
 sudo apt-get install librtlsdr-dev librtlsdr0 rtl-sdr libusb-1.0-0-dev libusb-1.0-0
 ```
