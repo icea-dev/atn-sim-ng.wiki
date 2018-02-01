@@ -14,11 +14,10 @@ The following procedures were tested on Ubuntu 17.10. If that is not your case, 
 #### General Requirements
 ```
 sudo apt-get install git python-qt4 python-mpi4py python-numpy python-pip python-matplotlib \
-              python-scipy python-netifaces python-ipcalc 
+                     python-scipy python-netifaces python-ipcalc python-geopy
 
- ssh iperf tshark tcpdump nmap traceroute gpsd \
-    gpsd-clients ircd-irc2 xchat python-geopy \
-    libnl1 quagga \
+sudo apt-get install ssh iperf tshark tcpdump nmap traceroute gpsd gpsd-clients ircd-irc2 xchat \
+                     libnl1 quagga \
     
 ```
 
@@ -27,6 +26,7 @@ sudo apt-get install git python-qt4 python-mpi4py python-numpy python-pip python
 ```
 git clone --recursive https://github.com/mlabru/ptracks.git
 ```
+Please, refer to https://github.com/mlabru/ptracks for more information on this project.
 
 #### atn-sim-ng Install
 
@@ -50,9 +50,9 @@ Please, refer to https://github.com/MalcolmRobb/dump1090 for more information on
 
 ##### Common Open Research Emulator (CORE)
 ```
-sudo apt-get install bash bridge-utils ebtables iproute libev-dev python tcl8.5 tk8.5 \
-        libtk-img autoconf automake gcc make python-dev libreadline-dev pkg-config \
-        imagemagick help2man python-sphinx
+sudo apt install bash bridge-utils ebtables iproute libev-dev python tcl8.5 tk8.5 \
+                 libtk-img autoconf automake gcc make python-dev libreadline-dev pkg-config \
+                 imagemagick help2man python-sphinx
 ```
 
 Please, refer to https://github.com/coreemu/core for more information on this project.
